@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ### Added
 
+- `ROSConnection.EndpointRosDistro`: the ROS 2 distribution the endpoint reports in its handshake
+  (`ros_distro` in the metadata), empty for an endpoint that does not report one. A sender whose
+  message layout differs between distributions can choose the form the endpoint will decode.
+
 ### Changed
 
 ### Deprecated
