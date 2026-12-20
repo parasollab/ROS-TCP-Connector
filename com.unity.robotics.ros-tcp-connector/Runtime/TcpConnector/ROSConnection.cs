@@ -136,6 +136,16 @@ namespace Unity.Robotics.ROSTCPConnector
             new Dictionary<string, IRosActionClientInternal>();
         bool m_EndpointCapabilitiesKnown;
         bool m_EndpointSupportsActions;
+
+        /// <summary>
+        /// The ROS 2 distribution of the endpoint this connection last shook hands with
+        /// ("jazzy", "lyrical", ...), in lower case. Empty before the first handshake and for an
+        /// endpoint that does not report it. Message layouts differ between distributions and
+        /// the endpoint decodes with its own, so a sender whose message changed layout picks
+        /// the form from this. It is kept while the connection is down: what is queued then is
+        /// most likely delivered to the same endpoint.
+        /// </summary>
+        public string EndpointRosDistro { get; private set; } = "";
         int m_MainThreadId;
 
         public void StopListeningForTopics(Action<RosTopicState> callback)
@@ -750,6 +760,7 @@ namespace Unity.Robotics.ROSTCPConnector
                             Debug.LogError($"Incompatible protocol: ROS-TCP-Endpoint is using {handshakeMetadata.protocol}, but Unity is in ROS1 mode. Switch it from the Robotics/Ros Settings menu.");
                         }
 #endif
+                        EndpointRosDistro = (handshakeMetadata.ros_distro ?? "").Trim().ToLowerInvariant();
                         m_EndpointCapabilitiesKnown = true;
                         m_EndpointSupportsActions = handshakeMetadata.capabilities != null &&
                             handshakeMetadata.capabilities.Contains("ros2_actions_v1");

@@ -95,6 +95,9 @@ namespace Unity.Robotics.ROSTCPConnector
     {
         public string protocol; // "ROS1" or "ROS2"
         public string[] capabilities;
+        // The ROS 2 distribution the endpoint runs on ("jazzy", "lyrical", ...); null from an
+        // endpoint that does not say.
+        public string ros_distro;
     }
 
     public struct SysCommand_Log
